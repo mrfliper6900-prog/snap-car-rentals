@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snap Car Rentals | Premium Self-Drive Cars in Hyderabad</title>
+    <meta name="description" content="Rent self-drive and chauffeur-driven cars in Hyderabad. Affordable daily and weekly rentals near Gandipet. Swift, Creta, Innova available. Book now!">
+    <meta name="keywords" content="Car rental in Hyderabad, Self drive cars in Gandipet, Cheap car rental Hyderabad, Rent car near me Hyderabad, Snap Car Rentals">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            yellow: '#FACC15', // Premium Yellow
+                            dark: '#111827',   // Deep Gray/Black
+                            darker: '#030712', // True Black
+                            light: '#F9FAFB'   // Off white for sections
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- LocalBusiness Schema Markup for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AutoRental",
+      "name": "Snap Car Rentals",
+      "image": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7",
+      "@id": "https://snapcarrentals.in",
+      "url": "https://snapcarrentals.in",
+      "telephone": "09032489848",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "5, Gandipet Main Rd, Manchirevula",
+        "addressLocality": "Hyderabad",
+        "addressRegion": "Telangana",
+        "postalCode": "500075",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 17.3850,
+        "longitude": 78.3180
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "00:00",
+        "closes": "23:59"
+      }
+    }
+    </script>
+
+    <style>
+        /* Custom scrollbar for a premium feel */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111827; }
+        ::-webkit-scrollbar-thumb { background: #FACC15; border-radius: 4px; }
+        
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(3, 7, 18, 0.9) 0%, rgba(3, 7, 18, 0.6) 100%);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-brand-light antialiased selection:bg-brand-yellow selection:text-brand-darker">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-brand-darker/95 backdrop-blur-sm border-b border-gray-800 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-brand-yellow rounded-lg flex items-center justify-center text-brand-darker font-heading font-bold text-xl">
+                        S
+                    </div>
+                    <span class="font-heading font-bold text-2xl text-white tracking-tight">SNAP <span class="text-brand-yellow">CARS</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#fleet" class="text-gray-300 hover:text-brand-yellow transition font-medium">Our Fleet</a>
+                    <a href="#services" class="text-gray-300 hover:text-brand-yellow transition font-medium">Services</a>
+                    <a href="#reviews" class="text-gray-300 hover:text-brand-yellow transition font-medium">Reviews</a>
+                    <a href="tel:09032489848" class="flex items-center gap-2 text-white font-bold bg-gray-800 px-4 py-2 rounded-lg hover:bg-gray-700 transition">
+                        <i class="fa-solid fa-phone text-brand-yellow"></i> 090324 89848
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-brand-yellow focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-b border-gray-800">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#fleet" class="block px-3 py-3 text-white font-medium hover:bg-gray-800 rounded-md">Our Fleet</a>
+                <a href="#services" class="block px-3 py-3 text-white font-medium hover:bg-gray-800 rounded-md">Services</a>
+                <a href="#reviews" class="block px-3 py-3 text-white font-medium hover:bg-gray-800 rounded-md">Reviews</a>
+                <a href="tel:09032489848" class="block mt-4 text-center text-brand-darker font-bold bg-brand-yellow px-4 py-3 rounded-lg">
+                    Call 090324 89848
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-brand-darker">
+        <!-- Background Image (Replace with your GBP Hero Image) -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&q=80&w=1920" alt="Premium Car Rental Hyderabad" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:w-2/3">
+                <span class="inline-block py-1 px-3 rounded-full bg-brand-yellow/20 text-brand-yellow font-semibold text-sm mb-4 border border-brand-yellow/30 uppercase tracking-wider">
+                    Top Rated in Hyderabad
+                </span>
+                <h1 class="text-4xl md:text-6xl font-heading font-extrabold text-white leading-tight mb-6">
+                    Rent Cars in Hyderabad – <br />
+                    <span class="text-brand-yellow">Fast, Affordable & Reliable</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl">
+                    Self-drive and chauffeur-driven cars available near Gandipet. Premium fleet, transparent pricing, and zero hidden charges.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#fleet" class="text-center bg-brand-yellow hover:bg-yellow-500 text-brand-darker font-bold text-lg px-8 py-4 rounded-lg transition-transform transform hover:-translate-y-1 shadow-[0_0_20px_rgba(250,204,21,0.3)]">
+                        Book a Car Now
+                    </a>
+                    <a href="tel:09032489848" class="text-center bg-transparent border-2 border-white hover:bg-white hover:text-brand-darker text-white font-bold text-lg px-8 py-4 rounded-lg transition-all">
+                        <i class="fa-solid fa-phone mr-2"></i> Call to Enquire
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Booking Widget -->
+        <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 lg:absolute lg:bottom-0 lg:left-1/2 lg:-translate-x-1/2 lg:translate-y-1/2 w-full">
+            <div class="bg-white rounded-xl shadow-2xl p-4 md:p-6 border border-gray-100">
+                <form id="quick-search-form" class="flex flex-col md:flex-row gap-4 items-end">
+                    <div class="w-full md:w-1/3">
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Pickup Location</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-location-dot absolute left-3 top-3.5 text-gray-400"></i>
+                            <input type="text" value="Gandipet, Hyderabad" readonly class="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none text-gray-800 font-medium cursor-not-allowed">
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/4">
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Pickup Date</label>
+                        <input type="date" id="pickup-date" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand-yellow focus:border-brand-yellow outline-none transition">
+                    </div>
+                    <div class="w-full md:w-1/4">
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Dropoff Date</label>
+                        <input type="date" id="dropoff-date" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-brand-yellow focus:border-brand-yellow outline-none transition">
+                    </div>
+                    <div class="w-full md:w-auto flex-grow">
+                        <button type="button" onclick="document.getElementById('fleet').scrollIntoView();" class="w-full bg-brand-dark text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-800 transition h-[50px]">
+                            Search Fleet
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spacing for floating widget on desktop -->
+    <div class="hidden lg:block h-24 bg-brand-light"></div>
+
+    <!-- Value Propositions -->
+    <section class="py-16 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Prop 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center hover:shadow-md transition">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-full flex items-center justify-center text-brand-yellow text-2xl mb-4">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg mb-2">Affordable Pricing</h3>
+                    <p class="text-gray-600 text-sm">Competitive rates with zero hidden charges. Pay only for what you use.</p>
+                </div>
+                <!-- Prop 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center hover:shadow-md transition">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-full flex items-center justify-center text-brand-yellow text-2xl mb-4">
+                        <i class="fa-solid fa-car-burst"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg mb-2">Well-Maintained</h3>
+                    <p class="text-gray-600 text-sm">Every vehicle is fully sanitized, serviced, and inspected before handover.</p>
+                </div>
+                <!-- Prop 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center hover:shadow-md transition">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-full flex items-center justify-center text-brand-yellow text-2xl mb-4">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg mb-2">Flexible Plans</h3>
+                    <p class="text-gray-600 text-sm">Rent by the day, week, or month. We adapt to your travel schedule.</p>
+                </div>
+                <!-- Prop 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center hover:shadow-md transition">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-full flex items-center justify-center text-brand-yellow text-2xl mb-4">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg mb-2">Trusted Locally</h3>
+                    <p class="text-gray-600 text-sm">Top-rated service in Gandipet, Hyderabad with comprehensive insurance coverage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vehicle Showcase (CRITICAL) -->
+    <section id="fleet" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-heading font-bold text-brand-darker mb-4">Choose Your Ride</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">From compact hatchbacks to premium SUVs, our diverse fleet is ready for your next journey.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Car Card 1 (Ertiga Brown) -->
+                <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-gray-100 flex items-center justify-center">
+                        <!-- Professional image updated -->
+                        <img src="https://cdn-s3.autocarindia.com/Maruti-Suzuki/Ertiga/_DSC0504.JPG?w=640&q=75" alt="Maruti Suzuki Ertiga Brown" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/111827/FACC15?text=Ertiga+Brown'">
+                        <div class="absolute top-4 left-4 bg-white px-3 py-1 rounded-md text-xs font-bold shadow-sm">MUV</div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold font-heading text-brand-darker">Maruti Ertiga <span class="text-sm font-normal text-gray-500 block">Brown</span></h3>
+                        </div>
+                        <div class="text-brand-yellow font-bold text-xl mb-4">₹2,800 <span class="text-sm text-gray-500 font-normal">/ day</span></div>
+                        
+                        <div class="grid grid-cols-3 gap-1 mb-6 border-y border-gray-100 py-3">
+                            <div class="text-center">
+                                <i class="fa-solid fa-gas-pump text-gray-400 mb-1 text-sm"></i>
+                                <div class="text-[10px] uppercase tracking-wider font-semibold text-gray-700">Petrol/CNG</div>
+                            </div>
+                            <div class="text-center border-x border-gray-100">
+                                <i class="fa-solid fa-users text-gray-400 mb-1 text-sm"></i>
+                                <div class="text-[10px] uppercase tracking-wider font-semibold text-gray-700">7 Seats</div>
+                            </div>
+                            <div class="text-center">
+                                <i class="fa-solid fa-gear text-gray-400 mb-1 text-sm"></i>
+                                <div class="text-[10px] uppercase tracking-wider font-semibold text-gray-700">Manual</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-auto grid grid-cols-2 gap-2">
+                            <a href="tel:09032489848" class="text-center border-2 border-brand-dark text-brand-dark font-bold py-2 rounded-lg hover:bg-brand-dark hover:text-white transition text-xs">
+                                Check Avail.
+                            </a>
+                            <button onclick="bookViaWhatsApp('Maruti Ertiga Brown')" class="bg-brand-yellow text-brand-darker font-bold py-2 rounded-lg hover:bg-yellow-500 transition shadow-md text-xs">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car Card 2 (Baleno) -->
+                <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-gray-100 flex items-center justify-center">
+                        <!-- Replace with your actual professionally shot image -->
+                        <img src="https://cdn-s3.autocarindia.com/Maruti-Suzuki/Baleno/GT_07637.JPG?w=640&q=75" alt="Maruti Suzuki Baleno" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/111827/FACC15?text=Baleno'">
+                        <div class="absolute top-4 left-4 bg-white px-3 py-1 rounded-md text-xs font-bold shadow-sm">PREMIUM HATCH</div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold font-heading text-brand-darker">Maruti Baleno <span class="text-sm font-normal text-gray-500 block">Blue/Black</span></h3>
+                        </div>
+                        <div class="text-brand-yellow font-bold text-xl mb-4">₹1,600 <span class="text-sm text-gray-500 font-normal">/ day</span></div>
+                        
+                        <div class="grid grid-cols-3 gap-1 mb-6 border-y border-gray-100 py-3">
+                            <div class="text-center">
+                                <i class="fa-solid fa-gas-pump text-gray-400 mb-1 text-sm"></i>
+                                <div class="text-[10px] uppercase tracking-wider font-semibold text-gray-700">Petrol</div>
+                            </div>
+                            <div class="text-center border-x border-gray-100">
+                                <i class="fa-solid fa-users text-gray-400 mb-1 text-sm"></i>
+                                <div class="text-[10px] uppercase tracking-wider font-semibold text-gray-700">5 Seats</div>
+                            </div>
+                            <div class="text-center">
+                                <i class="fa-solid fa-gear text-gray-400 mb-1 text-sm"></i>
+                                <div class="text-[10px] uppercase tracking-wider font-semibold text-gray-700">Manual</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-auto grid grid-cols-2 gap-2">
+                            <a href="tel:09032489848" class="text-center border-2 border-brand-dark text-brand-dark font-bold py-2 rounded-lg hover:bg-brand-dark hover:text-white transition text-xs">
+                                Check Avail.
+                            </a>
+                            <button onclick="bookViaWhatsApp('Maruti Baleno')" class="bg-brand-yellow text-brand-darker font-bold py-2 rounded-lg hover:bg-yellow-500 transition shadow-md text-xs">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car Card 3 (Ertiga White) -->
+                <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-gray-100 flex items-center justify-center">
+                        <!-- Replace with your actual professionally shot image -->
+                        <img src="https://cdn-s3.autocarindia.com/legacy/cdni/mmv_images/colors/20250619112321_Maruti_Suzuki_Ertiga_White[1].jpg?w=640&q=75" alt="Maruti Suzuki Ertiga White" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/111827/FACC15?text=Ertiga+White'">
+                        <div class="absolute top-4 left-4 bg-white px-3 py-1 rounded-md text-xs font-bold shadow-sm">MUV</div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold font-heading text-brand-darker">Maruti Ertiga <span class="text-sm font-normal text-gray-500 block">White</span></h3>
+                        </div>
+                        <div class="text-brand-yellow font-bold text-xl mb-4">₹2,800 <span class="text-sm text-gray-500 font-normal">/ day</span></div>
+                        
+                        <div class="grid grid-cols-3 gap-1 mb-6 border-y border-gray-100 py-3">
+                            <div class="text-center">
+                                <i class="fa-solid fa-gas-pump text-gray-400 mb-1 text-sm"></i>
+                                <div class="text-[10px] uppercase tracking-wider font-semibold text-gray-700">Petrol/CNG</div>
+                            </div>
+                            <div class="text-center border-x border-gray-100">
+                                <i class="fa-solid fa-users text-gray-400 mb-1 text-sm"></i>
+                                <div class="text-[10px] uppercase tracking-wider font-semibold text-gray-700">7 Seats</div>
+                            </div>
+                            <div class="text-center">
+                                <i class="fa-solid fa-gear text-gray-400 mb-1 text-sm"></i>
+                                <div class="text-[10px] uppercase tracking-wider font-semibold text-gray-700">Manual</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-auto grid grid-cols-2 gap-2">
+                            <a href="tel:09032489848" class="text-center border-2 border-brand-dark text-brand-dark font-bold py-2 rounded-lg hover:bg-brand-dark hover:text-white transition text-xs">
+                                Check Avail.
+                            </a>
+                            <button onclick="bookViaWhatsApp('Maruti Ertiga White')" class="bg-brand-dark text-white font-bold py-2 rounded-lg hover:bg-gray-800 transition shadow-md text-xs">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car Card 4 (Dzire) -->
+                <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-gray-100 flex items-center justify-center">
+                        <!-- Replace with your actual professionally shot image -->
+                        <img src="https://media.zigcdn.com/media/content/2024/Nov/6731f07ff1d3d.jpg?tr=w-930" alt="Maruti Suzuki Dzire" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/111827/FACC15?text=Dzire'">
+                        <div class="absolute top-4 left-4 bg-brand-dark text-brand-yellow px-3 py-1 rounded-md text-xs font-bold shadow-sm">SEDAN</div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold font-heading text-brand-darker">Maruti Dzire <span class="text-sm font-normal text-gray-500 block">White</span></h3>
+                        </div>
+                        <div class="text-brand-yellow font-bold text-xl mb-4">₹1,500 <span class="text-sm text-gray-500 font-normal">/ day</span></div>
+                        
+                        <div class="grid grid-cols-3 gap-1 mb-6 border-y border-gray-100 py-3">
+                            <div class="text-center">
+                                <i class="fa-solid fa-gas-pump text-gray-400 mb-1 text-sm"></i>
+                                <div class="text-[10px] uppercase tracking-wider font-semibold text-gray-700">Petrol</div>
+                            </div>
+                            <div class="text-center border-x border-gray-100">
+                                <i class="fa-solid fa-users text-gray-400 mb-1 text-sm"></i>
+                                <div class="text-[10px] uppercase tracking-wider font-semibold text-gray-700">5 Seats</div>
+                            </div>
+                            <div class="text-center">
+                                <i class="fa-solid fa-gear text-gray-400 mb-1 text-sm"></i>
+                                <div class="text-[10px] uppercase tracking-wider font-semibold text-gray-700">Manual</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-auto grid grid-cols-2 gap-2">
+                            <a href="tel:09032489848" class="text-center border-2 border-brand-dark text-brand-dark font-bold py-2 rounded-lg hover:bg-brand-dark hover:text-white transition text-xs">
+                                Check Avail.
+                            </a>
+                            <button onclick="bookViaWhatsApp('Maruti Dzire')" class="bg-brand-dark text-white font-bold py-2 rounded-lg hover:bg-gray-800 transition shadow-md text-xs">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="tel:09032489848" class="inline-flex items-center gap-2 text-brand-darker font-bold hover:text-brand-yellow transition">
+                    View Entire Fleet & Custom Pricing <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-brand-darker text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-heading font-bold mb-6">More Than Just a Rental. <span class="text-brand-yellow">A Complete Travel Solution.</span></h2>
+                    <p class="text-gray-400 text-lg mb-8">Whether you need a car for a quick city errand, a weekend getaway, or corporate travel, we have tailored services to fit your exact needs.</p>
+                    
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center text-brand-yellow text-xl mr-4">
+                                <i class="fa-solid fa-key"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold font-heading mb-1">Self-Drive Rentals</h4>
+                                <p class="text-gray-400 text-sm">Experience the freedom of the open road with complete privacy. Unlimited kilometers options available.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center text-brand-yellow text-xl mr-4">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold font-heading mb-1">Chauffeur-Driven Cars</h4>
+                                <p class="text-gray-400 text-sm">Sit back and relax. Our professional, background-verified drivers will navigate Hyderabad's traffic for you.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center text-brand-yellow text-xl mr-4">
+                                <i class="fa-solid fa-plane-arrival"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold font-heading mb-1">Airport Pickup/Drop</h4>
+                                <p class="text-gray-400 text-sm">Punctual transfers to and from Rajiv Gandhi International Airport. Never miss a flight.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&q=80&w=800" alt="Driving in Hyderabad" class="rounded-2xl shadow-2xl relative z-10 border border-gray-800">
+                    <div class="absolute -bottom-6 -left-6 w-48 h-48 bg-brand-yellow rounded-2xl z-0 hidden md:block"></div>
+                    
+                    <!-- Stats badge -->
+                    <div class="absolute -right-8 top-1/2 transform -translate-y-1/2 bg-white text-brand-darker p-6 rounded-xl shadow-2xl z-20 hidden lg:block border-l-4 border-brand-yellow">
+                        <div class="text-4xl font-bold font-heading mb-1">10+</div>
+                        <div class="text-sm font-semibold text-gray-600">Years in Business</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Trust (Reviews) -->
+    <section id="reviews" class="py-20 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="flex justify-center items-center gap-2 mb-4 text-brand-yellow text-2xl">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-heading font-bold text-brand-darker mb-4">Loved by Hyderabad</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Don't just take our word for it. See what our customers on Google Business have to say.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 relative">
+                    <i class="fa-solid fa-quote-right absolute top-6 right-6 text-4xl text-gray-100"></i>
+                    <div class="flex text-brand-yellow text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 relative z-10 italic">"Snap Car Rental is great! Booking was very easy. I loved the flexi-ticket option. Clean vehicle and the staff was extremely helpful. Highly recommended in Gandipet."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 font-bold mr-3">AS</div>
+                        <div>
+                            <div class="font-bold text-brand-darker text-sm">Ayaan Shareef</div>
+                            <div class="text-xs text-gray-500">Local Guide</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 relative">
+                    <i class="fa-solid fa-quote-right absolute top-6 right-6 text-4xl text-gray-100"></i>
+                    <div class="flex text-brand-yellow text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 relative z-10 italic">"I had a great experience. They have good insurance cover, which made me feel safe. Reasonably priced and they followed standard procedures perfectly."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 font-bold mr-3">A</div>
+                        <div>
+                            <div class="font-bold text-brand-darker text-sm">Ahmed</div>
+                            <div class="text-xs text-gray-500">Customer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 relative">
+                    <i class="fa-solid fa-quote-right absolute top-6 right-6 text-4xl text-gray-100"></i>
+                    <div class="flex text-brand-yellow text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 relative z-10 italic">"Quick service and well maintained cars. The vehicle condition was top notch and safe. Best self-drive option I've used in Hyderabad so far."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-600 font-bold mr-3">SS</div>
+                        <div>
+                            <div class="font-bold text-brand-darker text-sm">Syed Shaker</div>
+                            <div class="text-xs text-gray-500">Customer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <a href="https://maps.app.goo.gl/Riqj3EfnpKpjiTEX7" target="_blank" class="inline-flex items-center gap-2 border border-gray-300 bg-white text-gray-700 font-semibold px-6 py-3 rounded-lg hover:bg-gray-50 transition shadow-sm">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="w-5 h-5"> Read more on Google
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Contact/Booking -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 bg-gray-50 rounded-3xl overflow-hidden border border-gray-200 shadow-sm">
+                
+                <!-- Map and Info -->
+                <div class="flex flex-col h-full">
+                    <div class="p-8 md:p-12 pb-6">
+                        <h2 class="text-3xl font-heading font-bold text-brand-darker mb-2">Locate Us</h2>
+                        <p class="text-gray-600 mb-8">Serving Gandipet, Manchirevula, and greater Hyderabad.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-brand-yellow shadow-sm border border-gray-100 flex-shrink-0 mt-1">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="font-bold text-gray-900">Address</h4>
+                                    <p class="text-gray-600 mt-1 text-sm leading-relaxed">
+                                        5, Gandipet Main Rd, Manchirevula,<br>
+                                        Hyderabad, Gandipet,<br>
+                                        Telangana 500075, India
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-brand-yellow shadow-sm border border-gray-100 flex-shrink-0 mt-1">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="font-bold text-gray-900">Contact Number</h4>
+                                    <p class="mt-1"><a href="tel:09032489848" class="text-brand-yellow font-bold text-lg hover:underline">090324 89848</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Google Maps Embed -->
+                    <div class="w-full h-64 md:h-full min-h-[300px] bg-gray-200 mt-auto">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.6521571110756!2d78.3371901!3d17.3804868!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb95a043323087%3A0x6b447605d8f28fa7!2sSnap%20Car%20Rentals!5e0!3m2!1sen!2sin!4v1698000000000!5m2!1sen!2sin" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Booking Form -->
+                <div class="p-8 md:p-12 bg-brand-darker text-white flex flex-col justify-center">
+                    <h2 class="text-3xl font-heading font-bold mb-2">Request a Booking</h2>
+                    <p class="text-gray-400 mb-8 text-sm">Fill out the details below. Our team will call you back immediately to confirm availability.</p>
+                    
+                    <form id="contact-booking-form" class="space-y-5" onsubmit="handleFormSubmit(event)">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-1">Full Name</label>
+                            <input type="text" id="form-name" required class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-brand-yellow focus:border-brand-yellow outline-none text-white transition">
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-300 mb-1">Phone Number</label>
+                                <input type="tel" id="form-phone" required class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-brand-yellow focus:border-brand-yellow outline-none text-white transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-300 mb-1">Car Type</label>
+                                <select id="form-car" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-brand-yellow focus:border-brand-yellow outline-none text-white transition appearance-none">
+                                    <option value="Not Sure">Any / Not Sure</option>
+                                    <option value="MUV (Ertiga Brown)">MUV (Ertiga Brown)</option>
+                                    <option value="Premium Hatchback (Baleno)">Premium Hatchback (Baleno)</option>
+                                    <option value="MUV (Ertiga White)">MUV (Ertiga White)</option>
+                                    <option value="Sedan (Dzire)">Sedan (Dzire)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-1">Pickup Date</label>
+                            <input type="date" id="form-date" required style="color-scheme: dark;" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-brand-yellow focus:border-brand-yellow outline-none text-white transition">
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-yellow text-brand-darker font-bold py-4 px-6 rounded-lg hover:bg-yellow-500 transition shadow-lg mt-4 text-lg">
+                            Send Request via WhatsApp
+                        </button>
+                    </form>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-darker text-gray-300 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-brand-yellow rounded-md flex items-center justify-center text-brand-darker font-heading font-bold">
+                            S
+                        </div>
+                        <span class="font-heading font-bold text-xl text-white tracking-tight">SNAP <span class="text-brand-yellow">CARS</span></span>
+                    </div>
+                    <p class="text-sm text-gray-400 max-w-sm mb-6">
+                        Premium self-drive and chauffeur-driven car rental service in Hyderabad. We prioritize safety, comfort, and affordability.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://maps.app.goo.gl/Riqj3EfnpKpjiTEX7" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-yellow hover:text-brand-darker transition">
+                            <i class="fa-brands fa-google"></i>
+                        </a>
+                        <a href="https://wa.me/919032489848" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-[#25D366] hover:text-white transition">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4 font-heading">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#fleet" class="hover:text-brand-yellow transition">Our Fleet</a></li>
+                        <li><a href="#services" class="hover:text-brand-yellow transition">Services</a></li>
+                        <li><a href="#reviews" class="hover:text-brand-yellow transition">Customer Reviews</a></li>
+                        <li><a href="https://maps.app.goo.gl/Riqj3EfnpKpjiTEX7" target="_blank" class="hover:text-brand-yellow transition">Google Profile</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4 font-heading">Contact</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-location-dot mt-1 text-brand-yellow w-5"></i>
+                            <span>Gandipet Main Rd, Manchirevula, Hyderabad</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-phone text-brand-yellow w-5"></i>
+                            <a href="tel:09032489848" class="hover:text-white transition">090324 89848</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-brands fa-whatsapp text-brand-yellow w-5"></i>
+                            <a href="https://wa.me/919032489848" class="hover:text-white transition">WhatsApp Us</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-gray-500">
+                    &copy; 2026 Snap Car Rentals. All rights reserved.
+                </p>
+                <div class="text-sm text-gray-500">
+                    Designed for Conversion.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919032489848?text=Hi%2C%20I'm%20looking%20to%20rent%20a%20car%20in%20Hyderabad." target="_blank" class="fixed bottom-6 right-6 w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-[0_4px_14px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform z-50">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Set default dates in search widget to today and tomorrow
+        const today = new Date().toISOString().split('T')[0];
+        const tomorrow = new Date(new Date().getTime() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+        
+        document.getElementById('pickup-date').value = today;
+        document.getElementById('dropoff-date').value = tomorrow;
+        document.getElementById('form-date').value = today;
+
+        // WhatsApp Booking Logic from Fleet Buttons
+        function bookViaWhatsApp(carName) {
+            const text = `Hi Snap Car Rentals! I am interested in booking the *${carName}*. Please let me know the availability and pricing.`;
+            const encodedText = encodeURIComponent(text);
+            window.open(`https://wa.me/919032489848?text=${encodedText}`, '_blank');
+        }
+
+        // Handle Main Contact Form via WhatsApp
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('form-name').value;
+            const phone = document.getElementById('form-phone').value;
+            const car = document.getElementById('form-car').value;
+            const date = document.getElementById('form-date').value;
+
+            const text = `*New Booking Request*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Car Type:* ${car}%0A*Pickup Date:* ${date}%0A%0APlease confirm availability.`;
+            window.open(`https://wa.me/919032489848?text=${text}`, '_blank');
+        }
+    </script>
+</body>
+</html>
